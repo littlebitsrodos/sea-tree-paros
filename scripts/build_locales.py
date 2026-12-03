@@ -217,6 +217,13 @@ def absolutize_paths(html):
     return html
 
 
+def localize_privacy_links(html, locale):
+    """Point in-site privacy links at /{locale}/privacy/ on non-English home pages."""
+    if locale == "en":
+        return html
+    return html.replace('href="/privacy/"', f'href="/{locale}/privacy/"')
+
+
 # Home pages are regenerated from these inputs. Privacy pages are standalone
 # HTML and are not rebuilt here, so each privacy URL is dated from its own file.
 HOME_SITEMAP_SOURCES = {
@@ -302,6 +309,7 @@ def build_locale(src_html, locale, all_translations):
     html = translate_placeholders(html, t)
     if locale != "en":
         html = absolutize_paths(html)
+        html = localize_privacy_links(html, locale)
     return html
 
 
