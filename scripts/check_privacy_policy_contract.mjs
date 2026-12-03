@@ -130,8 +130,19 @@ function siteContentFiles(dir = ROOT, found = []) {
   return found;
 }
 
+const LOCALE_HOME_PAGES = ['el/index.html', 'es/index.html', 'fr/index.html'];
+
 export function assertPrivacyPolicyContract() {
   for (const page of PRIVACY_PAGES) assertPrivacyPage(page);
+
+  for (const file of LOCALE_HOME_PAGES) {
+    const html = readProjectFile(file);
+    assert.doesNotMatch(
+      html,
+      /href="\/privacy\/"/,
+      `${file} must not link to English /privacy/; use that locale's privacy page`
+    );
+  }
 
   const retired = new RegExp(RETIRED_FOOTER_EMAIL.replace(/[.]/g, '\\.'), 'g');
   for (const filePath of siteContentFiles()) {
